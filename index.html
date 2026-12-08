@@ -6,11 +6,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SŌVREN LABEL">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>SŌVREN LABEL</title><link rel="stylesheet" href="./app.css">
+<title>SŌVREN LABEL</title><link rel="stylesheet" href="./app.css?v=3">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="icon" href="./icon-192.png">
-<script defer src="./qr.js"></script><script defer src="./app.js"></script>
+<script defer src="./qr.js"></script><script defer src="./app.js?v=3"></script>
 </head><body><main>
 <header><div>SŌVREN <span>LABEL</span></div><button id="install" type="button" class="secondary" hidden>Установить</button></header>
 <section id="create" aria-labelledby="create-title">
@@ -20,9 +20,9 @@
 <label for="contents">Содержимое</label><textarea id="contents" rows="5" maxlength="750" required placeholder="По одной записи на строку"></textarea>
 <button type="submit">Создать QR-код</button><p id="error" role="alert" hidden></p>
 </form>
-<div id="result" hidden><h2 id="qr-title"></h2><canvas id="qr" role="img" aria-label="QR-код для открытия списка"></canvas>
-<div class="actions"><a id="open" class="secondary">Открыть список</a><button type="button" id="share" class="secondary" hidden>Поделиться QR</button><a id="save" class="secondary" download="sovren-label.png">Скачать QR</a></div>
-</div></section>
+<div id="result" hidden><h2 id="qr-title"></h2><canvas id="qr" hidden></canvas><img id="qr-image" alt="QR-код для открытия списка">
+<div class="actions"><a id="open" class="secondary">Открыть список</a><button type="button" id="save" class="secondary">Сохранить QR</button></div>
+</div><p id="save-hint" class="save-hint" role="status">Можно удержать QR-код и сохранить изображение.</p></section>
 <section id="view" aria-labelledby="label-title" hidden><h1 id="label-title"></h1><p id="count"></p><ol id="items"></ol><a class="secondary" href="./">Создать свою этикетку</a></section>
 <section id="invalid" hidden><h1>Этикетка не открылась</h1><p>Проверь, что ссылка скопировалась целиком.</p><a class="secondary" href="./">Создать этикетку</a></section>
 </main>

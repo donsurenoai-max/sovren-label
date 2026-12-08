@@ -1,5 +1,5 @@
-const cacheName = 'sovren-label-2';
-const assets = ['./', './index.html', './app.css', './app.js', './qr.js',
+const cacheName = 'sovren-label-3';
+const assets = ['./', './index.html', './app.css?v=3', './app.js?v=3', './qr.js',
   './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 const addresses = new Set(assets.map(path => new URL(path, self.registration.scope).href));
 self.addEventListener('install', event => event.waitUntil((async () => {
@@ -8,6 +8,7 @@ self.addEventListener('install', event => event.waitUntil((async () => {
   }));
   const cache = await caches.open(cacheName);
   await cache.addAll(requests);
+  await self.skipWaiting();
 })()));
 self.addEventListener('activate', event => event.waitUntil((async () => {
   const names = await caches.keys();

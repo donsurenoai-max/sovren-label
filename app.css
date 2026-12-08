@@ -13,7 +13,8 @@ a.secondary,button.secondary{display:inline-flex;align-items:center;color:var(--
 button,a{cursor:pointer}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 #result{border-top:1px solid var(--stroke);margin-top:20px;padding-top:15px;text-align:center}
 #error{color:#ffa98e;margin-top:8px}
-canvas{display:block;max-width:100%;height:auto;margin:8px auto 13px;background:#fff;border-radius:4px;image-rendering:pixelated}
+#qr-image{display:block;width:min(100%,360px);height:auto;margin:8px auto 13px;background:#fff;border-radius:4px;image-rendering:pixelated}
+.save-hint{margin:9px 0 0;font-size:.88rem}
 .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
 ol{list-style:none;padding:0;counter-reset:entry;margin:17px 0}
 li{counter-increment:entry;display:flex;gap:12px;border-top:1px solid var(--stroke);padding:11px 0;overflow-wrap:anywhere;min-width:0}

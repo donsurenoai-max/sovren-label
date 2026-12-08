@@ -4,7 +4,8 @@
   const maxBytes = 680;
   const marker = '#label=';
   const base = new URL('./', location.href);
-  let shareFile;
+  let qrFile;
+  let qrImageUrl;
   let installPrompt;
 
   function serialize(title, items) {
@@ -61,10 +62,12 @@
       if (code.isDark(r,c)) context.fillRect((c + 4) * scale,(r + 4) * scale,scale,scale);
     }
     const png = canvas.toDataURL('image/png');
-    get('save').href = png;
-    shareFile = new File([Uint8Array.from(atob(png.split(',')[1]), c => c.charCodeAt(0))],
+    qrFile = new File([Uint8Array.from(atob(png.split(',')[1]), c => c.charCodeAt(0))],
       'sovren-label.png', {type:'image/png'});
-    get('share').hidden = !navigator.canShare?.({files:[shareFile]});
+    if (qrImageUrl) URL.revokeObjectURL(qrImageUrl);
+    qrImageUrl = URL.createObjectURL(qrFile);
+    get('qr-image').src = qrImageUrl;
+    get('save-hint').textContent = 'Можно удержать QR-код и сохранить изображение.';
   }
 
   get('editor').addEventListener('submit', event => {
@@ -85,12 +88,23 @@
       get('error').hidden = false;
     }
   });
-  get('share').addEventListener('click', async () => {
-    if (!shareFile) return;
-    try { await navigator.share({files:[shareFile]}); }
-    catch (error) {
-      if (error.name !== 'AbortError') get('save').click();
+  get('save').addEventListener('click', async () => {
+    if (!qrFile) return;
+    if (navigator.share && navigator.canShare?.({files:[qrFile]})) {
+      try {
+        await navigator.share({files:[qrFile]});
+        return;
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+        get('save-hint').textContent = 'Системное меню недоступно. Удержи QR-код и выбери сохранение изображения.';
+      }
     }
+    const link = document.createElement('a');
+    link.href = qrImageUrl;
+    link.download = qrFile.name;
+    document.body.append(link);
+    link.click();
+    link.remove();
   });
   const install = get('install');
   install.hidden = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
